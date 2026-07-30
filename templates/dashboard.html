@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Inbox Mas San San</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #0b0f19; color: white; font-family: 'Poppins', sans-serif;
+            padding: 20px; display: flex; flex-direction: column; align-items: center;
+        }
+        .container { max-width: 500px; width: 100%; }
+        .msg-card {
+            background: #161b22; border: 1px solid #30363d;
+            padding: 15px; border-radius: 12px; margin-bottom: 15px;
+        }
+        .msg-text { font-size: 15px; color: #00ffcc; margin-bottom: 10px; }
+        textarea {
+            width: 100%; height: 60px; background: #0d1117; border: 1px solid #30363d;
+            color: white; border-radius: 8px; padding: 8px; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif; font-size: 12px; resize: none;
+        }
+        button {
+            background: #ff007f; color: white; border: none; padding: 8px 15px;
+            border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 5px;
+        }
+        .replied { color: #aaa; font-size: 12px; border-top: 1px solid #30363d; padding-top: 8px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📥 Inbox Pesan Mas San San</h2>
+        <a href="/" style="color: #00ffcc; text-decoration: none; font-size: 12px;">⬅️ Kembali ke Web Utama</a>
+        <hr style="border-color: #30363d; margin: 15px 0;">
+
+        {% for msg in messages %}
+            <div class="msg-card">
+                <div class="msg-text">📩 "{{ msg[1] }}"</div>
+                
+                <form method="POST">
+                    <input type="hidden" name="pesan_id" value="{{ msg[0] }}">
+                    <textarea name="jawaban" placeholder="Ketik balasan kamu di sini..." required>{{ msg[2] if msg[2] else '' }}</textarea>
+                    <button type="submit">{% if msg[2] %}Update Balasan{% else %}Kirim Balasan 🚀{% endif %}</button>
+                </form>
+
+                {% if msg[2] %}
+                    <div class="replied">✅ Balasan Saat Ini: "<b>{{ msg[2] }}</b>"</div>
+                {% endif %}
+            </div>
+        {% else %}
+            <p style="color: #777;">Belum ada pesan masuk.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

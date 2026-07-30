@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Pesan Rahasia ke @{{ username }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #0b0f19, #1a0b2e);
+            color: white; font-family: 'Poppins', sans-serif;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        #welcome-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 15, 25, 0.95);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 999; backdrop-filter: blur(8px);
+            cursor: pointer; text-align: center; padding: 20px; box-sizing: border-box;
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #ff007f, #7928ca);
+            color: white; border: none; padding: 15px 30px; border-radius: 30px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+            animation: pulseBtn 1.5s infinite; margin-top: 15px;
+        }
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .anime-container {
+            display: flex; align-items: center; gap: 15px;
+            margin-bottom: 15px; animation: floatAnime 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+        @keyframes floatAnime {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .anime-avatar {
+            width: 90px; height: 90px; border-radius: 50%;
+            border: 3px solid #ff007f; object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.7);
+            background: #161b22;
+        }
+        .speech-bubble {
+            background: rgba(22, 27, 34, 0.95);
+            border: 2px solid #00ffcc; padding: 12px 18px;
+            border-radius: 18px; font-size: 12px; font-weight: 600;
+            color: #fff; position: relative;
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+            max-width: 240px; text-align: left;
+        }
+        .speech-bubble::after {
+            content: ''; position: absolute; left: -8px; top: 50%;
+            transform: translateY(-50%); border-width: 8px 8px 8px 0;
+            border-style: solid; border-color: transparent #00ffcc transparent transparent;
+        }
+
+        .neon-title {
+            font-size: 14px; font-weight: bold; margin-bottom: 12px;
+            text-transform: uppercase; letter-spacing: 2px;
+            animation: neonGlow 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes neonGlow {
+            0% { color: #00ffcc; text-shadow: 0 0 5px #00ffcc; }
+            50% { color: #ff007f; text-shadow: 0 0 5px #ff007f; }
+            100% { color: #ffd700; text-shadow: 0 0 5px #ffd700; }
+        }
+
+        .card {
+            background: rgba(22, 27, 34, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px; border-radius: 20px;
+            width: 90%; max-width: 380px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        h2 { color: #00ffcc; font-size: 18px; margin-bottom: 5px; }
+        .subtitle { font-size: 12px; color: #aaa; margin-bottom: 15px; }
+
+        textarea {
+            width: 100%; height: 100px;
+            background: #0d1117; border: 2px solid #30363d;
+            color: white; padding: 12px; border-radius: 12px;
+            font-family: 'Poppins', sans-serif; font-size: 14px;
+            resize: none; box-sizing: border-box; outline: none;
+        }
+        textarea:focus { border-color: #ff007f; box-shadow: 0 0 10px rgba(255, 0, 127, 0.3); }
+        
+        .btn-action {
+            width: 100%; background: linear-gradient(135deg, #ff007f, #7928ca);
+            color: white; border: none; padding: 12px;
+            border-radius: 12px; font-weight: bold; font-size: 14px;
+            cursor: pointer; margin-top: 12px;
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4);
+            transition: 0.2s;
+        }
+
+        .status-box {
+            display: none; background: #0d1117; border: 1px solid #30363d;
+            padding: 15px; border-radius: 12px; text-align: left; margin-top: 10px;
+        }
+        .tag { font-size: 11px; font-weight: bold; color: #888; text-transform: uppercase; }
+        .msg-text { font-size: 13px; color: #fff; margin: 4px 0 12px 0; }
+        .reply-text { font-size: 13px; color: #00ffcc; font-weight: bold; }
+        .pending-text { font-size: 12px; color: #ffd700; font-style: italic; }
+
+        .nav-links {
+            margin-top: 15px; display: flex; justify-content: space-between; font-size: 12px;
+        }
+        .nav-links a { color: #00ffcc; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY WELCOME -->
+    <div id="welcome-overlay" onclick="startApp()">
+        <img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=AnimeGirlCute&backgroundColor=b6e3f4,c0aede,d1d4f9" style="width: 110px; height: 110px; border-radius: 50%; border: 3px solid #ff007f; margin-bottom: 15px; background: #1a0b2e;">
+        <h2 style="margin: 0; font-size: 20px; color: #00ffcc;">Pesan Rahasia Mas San San</h2>
+        <p style="font-size: 13px; color: #aaa; margin-top: 5px;">Klik di mana saja untuk masuk ✨</p>
+        <button class="start-btn">Klik Untuk Masuk 🚀</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="anime-container" onclick="playVoice()">
+        <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=KaguraCute&hair=long01,long02&hairColor=0e0e0e,362c47,ff7300&skinColor=f8d25c,ffdbb4" alt="Anime Girl" class="anime-avatar">
+        <div class="speech-bubble" id="speechText">
+            🌸 Selamat datang di web mas San San, btw kamu mau kirim pesan apa? 🔊
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="neon-title">⚡ Web By San San ⚡</div>
+
+        <!-- FORM INPUT -->
+        <div id="formContainer">
+            <h2>Send me anonymous messages! 🤫</h2>
+            <div class="subtitle">Kirim pesan jujur atau rahasia ke <b>@sansan</b></div>
+            
+            <form id="msgForm" onsubmit="kirimPesanSingle(event)">
+                <textarea id="pesanInput" placeholder="Ketik pesan anonimmu di sini..." required></textarea>
+                <button type="submit" class="btn-action">Kirim Pesan 🚀</button>
+            </form>
+        </div>
+
+        <!-- STATUS BALASAN (SINGLE PAGE + URL BERUBAH) -->
+        <div id="statusContainer" class="status-box">
+            <div class="tag">Pesan Kamu:</div>
+            <div class="msg-text" id="displayUserPesan">"..."</div>
+
+            <div class="tag" style="color: #00ffcc;">Balasan Mas San San:</div>
+            <div id="displayReply" class="pending-text">⏳ Belum dibalas. Mas San San sedang membaca pesanmu...</div>
+
+            <button class="btn-action" style="background: linear-gradient(135deg, #00ffcc, #0077ff); color:#000; margin-top:15px;" onclick="cekBalasanLive()">🔄 Cek Balasan Terbaru</button>
+            <button class="btn-action" style="background: #30363d; margin-top:8px;" onclick="resetForm()">✍️ Kirim Pesan Lain</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">🏠 Beranda</a>
+            <a href="/dashboard">📥 Inbox Pesan</a>
+        </div>
+    </div>
+
+    <script>
+        let currentPesanId = null;
+
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+
+        function playVoice() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const text = "Selamat datang di web mas San San... Btw, kamu mau kirim pesan apa?";
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID'; 
+                utterance.pitch = 1.35;   
+                utterance.rate = 0.85;    
+                const voices = window.speechSynthesis.getVoices();
+                const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+                if (idVoice) utterance.voice = idVoice;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function startApp() {
+            document.getElementById('welcome-overlay').style.display = 'none';
+            setTimeout(() => { playVoice(); }, 200);
+        }
+
+        // KIRIM PESAN TANPA RELOAD, TAPI URL BAR BERUBAH OTOMATIS JADI /pesan/ID
+        function kirimPesanSingle(event) {
+            event.preventDefault();
+            const pesanText = document.getElementById('pesanInput').value;
+
+            const formData = new FormData();
+            formData.append('pesan', pesanText);
+
+            fetch('/api/kirim', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    currentPesanId = data.pesan_id;
+                    
+                    // UBAH URL BAR BROWSER TANPA RELOAD HALAMAN!
+                    window.history.pushState({path: `/pesan/${currentPesanId}`}, '', `/pesan/${currentPesanId}`);
+
+                    // Tampilkan kotak status
+                    document.getElementById('formContainer').style.display = 'none';
+                    document.getElementById('statusContainer').style.display = 'block';
+                    document.getElementById('displayUserPesan').innerText = `"${data.pesan}"`;
+                    document.getElementById('speechText').innerText = "🌸 Pesanmu udah terkirim! URL di atas udah berubah jadi link unik kamu ya 🔊";
+                }
+            });
+        }
+
+        // CEK BALASAN LIVE
+        function cekBalasanLive() {
+            if(!currentPesanId) return;
+            fetch(`/api/cek/${currentPesanId}`)
+            .then(res => res.json())
+            .then(data => {
+                if(data.success && data.jawaban) {
+                    const replyBox = document.getElementById('displayReply');
+                    replyBox.className = 'reply-text';
+                    replyBox.innerText = `"${data.jawaban}"`;
+                } else {
+                    alert("Mas San San belum membalas, coba beberapa saat lagi ya! 😉");
+                }
+            });
+        }
+
+        function resetForm() {
+            // Kembalikan URL bar ke home /
+            window.history.pushState({path: '/'}, '', '/');
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('statusContainer').style.display = 'none';
+            document.getElementById('pesanInput').value = '';
+            document.getElementById('speechText').innerText = "🌸 Selamat datang di web mas San San, btw kamu mau kirim pesan apa? 🔊";
+        }
+    </script>
+</body>
+</html>

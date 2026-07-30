@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Balasan Pesan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0b0f19, #1a0b2e);
+            color: white; font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box;
+        }
+        .card {
+            background: rgba(22, 27, 34, 0.85);
+            padding: 25px; border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .box {
+            background: #0d1117; padding: 15px; border-radius: 12px;
+            margin-top: 10px; text-align: left; border-left: 4px solid #ff007f;
+        }
+        .reply-box {
+            border-left-color: #00ffcc; background: #161b22;
+        }
+        .tag { font-size: 11px; font-weight: bold; color: #888; text-transform: uppercase; }
+        .text { font-size: 14px; margin-top: 5px; color: #fff; }
+        .pending { color: #ffd700; font-style: italic; font-size: 13px; }
+        .back-btn {
+            display: inline-block; margin-top: 20px; color: #00ffcc;
+            text-decoration: none; font-size: 12px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3 style="margin:0; color: #00ffcc; text-align:center;">💬 Status Pesan Anonim</h3>
+        
+        <!-- Pesan Pengirim -->
+        <div class="box">
+            <div class="tag">Pesan Kamu:</div>
+            <div class="text">"{{ pesan.pesan }}"</div>
+        </div>
+
+        <!-- Balasan Mas San San -->
+        <div class="box reply-box">
+            <div class="tag" style="color: #00ffcc;">Balasan Mas San San:</div>
+            {% if pesan.jawaban %}
+                <div class="text">"{{ pesan.jawaban }}"</div>
+            {% else %}
+                <div class="pending">⏳ Mas San San belum membalas pesan ini. Cek lagi nanti ya!</div>
+            {% endif %}
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/" class="back-btn">⬅️ Kirim Pesan Baru</a>
+        </div>
+    </div>
+</body>
+</html>
