@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, render_template_string
 import sqlite3
 import urllib.request
 import json
@@ -25,12 +25,12 @@ init_db()
 
 def get_location(ip):
     try:
-        # Pake API gratisan buat dapet lokasi dari IP
         if ip == '127.0.0.1' or ip.startswith('10.') or ip.startswith('192.168.'):
             return "Lokal / Network Sendiri"
         url = f"http://ip-api.com/json/{ip}"
-        req = urllib.request.urlopen(url)
-        data = json.loads(req.read().decode())
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        res = urllib.request.urlopen(req, timeout=3)
+        data = json.loads(res.read().decode())
         if data.get('status') == 'success':
             city = data.get('city', '')
             region = data.get('regionName', '')
@@ -45,7 +45,6 @@ def index():
     if request.method == 'POST':
         message = request.form.get('message')
         if message:
-            # Ambil IP asli pengirim (termasuk kalau lewat proxy/Cloudflare)
             if request.headers.getlist("X-Forwarded-For"):
                 ip = request.headers.getlist("X-Forwarded-For")[0].split(',')[0]
             else:
@@ -77,7 +76,6 @@ def dashboard():
     messages = cursor.fetchall()
     conn.close()
 
-    # Buat tampilan HTML simpel & rapi buat dashboard
     html_content = '''
     <!DOCTYPE html>
     <html>
@@ -112,8 +110,6 @@ def dashboard():
     </html>
     '''
     return render_template_string(html_content, messages=messages)
-
-from flask import render_template_string
 
 if __name__ == '__main__':
     app.run(debug=True)
