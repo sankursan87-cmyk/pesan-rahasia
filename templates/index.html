@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirim Pesan Rahasia 🤫</title>
-    <!-- Font Modern Google -->
+    <title>Web SanSan - Pesan Rahasia 🤫</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -12,61 +11,83 @@
             margin: 0;
             padding: 0;
             font-family: 'Poppins', sans-serif;
+            transition: background 0.4s ease, color 0.4s ease;
         }
+
+        /* Tema Default (Dark Cyber) */
         body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
             color: #fff;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
         }
-        .card {
-            background: rgba(255, 255, 255, 0.07);
+
+        /* Variasi Tema */
+        body.theme-neon {
+            background: linear-gradient(135deg, #050505 0%, #1a0033 50%, #001a33 100%);
+        }
+        body.theme-sunset {
+            background: linear-gradient(135deg, #2d1b4e 0%, #5c1d47 50%, #8c253e 100%);
+        }
+        body.theme-emerald {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #0f766e 100%);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 24px;
-            padding: 35px 25px;
+            padding: 30px 25px;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
             text-align: center;
-            animation: fadeIn 0.8s ease-in-out;
+            position: relative;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .theme-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            cursor: pointer;
         }
-        .icon-header {
+
+        .avatar {
             font-size: 3em;
             margin-bottom: 10px;
-            display: inline-block;
-            animation: pulse 2s infinite;
         }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
+
         h2 {
-            font-size: 1.6em;
+            font-size: 1.8em;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             background: linear-gradient(45deg, #a855f7, #ec4899);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         p {
             font-size: 0.88em;
             color: #cbd5e1;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             line-height: 1.5;
         }
+
         textarea {
             width: 100%;
-            height: 130px;
-            padding: 15px;
+            height: 120px;
+            padding: 14px;
             background: rgba(15, 23, 42, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 14px;
@@ -74,18 +95,16 @@
             font-size: 0.95em;
             resize: none;
             outline: none;
-            transition: all 0.3s ease;
         }
-        textarea::placeholder {
-            color: #94a3b8;
-        }
+
         textarea:focus {
             border-color: #ec4899;
             box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
         }
-        .btn-send {
+
+        .btn-submit {
             width: 100%;
-            margin-top: 20px;
+            margin-top: 15px;
             padding: 14px;
             border: none;
             border-radius: 14px;
@@ -95,42 +114,57 @@
             font-weight: 600;
             cursor: pointer;
             box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
-            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn-send:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(236, 72, 153, 0.5);
-        }
-        .btn-send:active {
-            transform: translateY(0);
+
+        .btn-submit:hover {
+            opacity: 0.9;
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="icon-header">🤫</div>
-        <h2>Kirim Pesan Rahasia</h2>
-        <p>Ketik pesan anonim buat doi atau temen lu. Identitas lu 100% aman & rahasia!</p>
+    <div class="container">
+        <button type="button" class="theme-btn" onclick="changeTheme()">🎨 Ganti Tema</button>
+        
+        <div class="avatar">🤫</div>
+        <h2>Web SanSan</h2>
+        <p>Selamat datang di Web SanSan! Kirim pesan rahasia atau ungkapan kamu secara anonim di sini.</p>
 
-        <!-- Form Kirim Pesan -->
-        <form id="msgForm" action="/" method="POST">
-            <textarea name="message" placeholder="Tulis rahasia atau ungkapan hati kamu di sini..." required></textarea>
-            <button type="submit" class="btn-send">Kirim Pesan Sekarang 🚀</button>
+        <!-- Formulir Kirim Pesan -->
+        <form action="/" method="POST">
+            <textarea name="message" placeholder="Tulis pesan rahasia di sini..." required></textarea>
+            <button type="submit" class="btn-submit">Kirim Pesan Sekarang 🚀</button>
         </form>
     </div>
 
-    <!-- Audio Effect & Script Suara Klik -->
-    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
-
     <script>
-        const form = document.getElementById('msgForm');
-        const clickSound = document.getElementById('clickSound');
+        // Fitur Suara Ucapan Selamat Datang
+        window.addEventListener('DOMContentLoaded', () => {
+            const speakWelcome = () => {
+                if ('speechSynthesis' in window) {
+                    const text = "Selamat datang di web sansan, btw mau kirim pesan apanih";
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'id-ID';
+                    utterance.rate = 0.95;
+                    window.speechSynthesis.speak(utterance);
+                }
+            };
 
-        form.addEventListener('submit', function(e) {
-            // Bunyi efek suara pas tombol diklik
-            clickSound.play();
+            // Menjalankan ucapan suara saat pengguna pertama kali berinteraksi dengan halaman
+            document.body.addEventListener('click', speakWelcome, { once: true });
         });
+
+        // Fitur Ganti Tema Background
+        const themes = ['', 'theme-neon', 'theme-sunset', 'theme-emerald'];
+        let currentTheme = 0;
+
+        function changeTheme() {
+            document.body.classList.remove(themes[currentTheme]);
+            currentTheme = (currentTheme + 1) % themes.length;
+            if (themes[currentTheme]) {
+                document.body.classList.add(themes[currentTheme]);
+            }
+        }
     </script>
 </body>
 </html>
