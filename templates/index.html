@@ -3,84 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web SanSan - Pesan Rahasia 🤫</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Web SanSan - Cyberpunk Edition ⚡</title>
+    <!-- Import Font Cyberpunk / Futuristik -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
-            transition: background 0.4s ease, color 0.4s ease;
+            transition: all 0.4s ease;
         }
 
-        /* Tema Default (Dark Cyber) */
+        /* TEMA 1: Cyberpunk Neon (Default) */
         body {
+            font-family: 'Poppins', sans-serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
             color: #fff;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            background: #090a0f;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 0, 128, 0.25) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 240, 255, 0.25) 0px, transparent 50%);
         }
 
-        /* Variasi Tema */
-        body.theme-neon {
-            background: linear-gradient(135deg, #050505 0%, #1a0033 50%, #001a33 100%);
+        /* TEMA 2: Sunset Synthwave */
+        body.theme-synthwave {
+            background: #1a0826;
+            background-image: 
+                radial-gradient(at 50% 0%, rgba(255, 113, 12, 0.3) 0px, transparent 60%),
+                radial-gradient(at 50% 100%, rgba(155, 0, 250, 0.3) 0px, transparent 60%);
         }
-        body.theme-sunset {
-            background: linear-gradient(135deg, #2d1b4e 0%, #5c1d47 50%, #8c253e 100%);
+
+        /* TEMA 3: Matrix Green */
+        body.theme-matrix {
+            background: #020d08;
+            background-image: 
+                radial-gradient(at 50% 50%, rgba(0, 255, 102, 0.2) 0px, transparent 70%);
         }
-        body.theme-emerald {
-            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #0f766e 100%);
+
+        /* TEMA 4: Tokyo Night */
+        body.theme-tokyo {
+            background: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 100%, rgba(99, 102, 241, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.3) 0px, transparent 50%);
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(18, 18, 26, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 240, 255, 0.3);
             border-radius: 24px;
-            padding: 30px 25px;
+            padding: 35px 25px;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(255, 0, 128, 0.1);
             text-align: center;
             position: relative;
         }
 
+        /* Tombol Ganti Tema Cyber */
         .theme-btn {
             position: absolute;
             top: 15px;
             right: 15px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 6px 12px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid #00f0ff;
+            color: #00f0ff;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.8em;
+            font-size: 0.75em;
+            font-weight: bold;
             cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .theme-btn:hover {
+            background: #00f0ff;
+            color: #000;
+            box-shadow: 0 0 20px #00f0ff;
         }
 
         .avatar {
             font-size: 3em;
             margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px #ff0080);
         }
 
-        h2 {
-            font-size: 1.8em;
-            font-weight: 700;
-            margin-bottom: 6px;
-            background: linear-gradient(45deg, #a855f7, #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* TEKS WEB SANSAN NEON MENYALA & GERAK (FLICKER) */
+        .neon-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2em;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #ff0080,
+                0 0 30px #ff0080,
+                0 0 40px #ff0080,
+                0 0 55px #ff0080;
+            animation: neonFlicker 2s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        @keyframes neonFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 20px #ff0080,
+                    0 0 30px #ff0080,
+                    0 0 40px #ff0080,
+                    0 0 55px #ff0080;
+            }
+            20%, 24%, 55% {        
+                text-shadow: none;
+            }
         }
 
         p {
-            font-size: 0.88em;
-            color: #cbd5e1;
-            margin-bottom: 20px;
+            font-size: 0.85em;
+            color: #a0aec0;
+            margin-bottom: 25px;
             line-height: 1.5;
         }
 
@@ -88,52 +141,68 @@
             width: 100%;
             height: 120px;
             padding: 14px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(10, 10, 16, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.4);
             border-radius: 14px;
-            color: #fff;
+            color: #00f0ff;
             font-size: 0.95em;
             resize: none;
             outline: none;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        textarea::placeholder {
+            color: #4a5568;
         }
 
         textarea:focus {
-            border-color: #ec4899;
-            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+            border-color: #ff0080;
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
         }
 
         .btn-submit {
             width: 100%;
-            margin-top: 15px;
+            margin-top: 18px;
             padding: 14px;
             border: none;
             border-radius: 14px;
-            background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+            background: linear-gradient(90deg, #ff0080 0%, #7928ca 50%, #00f0ff 100%);
+            background-size: 200% auto;
             color: #fff;
-            font-size: 1em;
-            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            font-weight: bold;
+            letter-spacing: 1px;
             cursor: pointer;
-            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+            animation: gradientMove 3s infinite linear;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .btn-submit:hover {
-            opacity: 0.9;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.8);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <button type="button" class="theme-btn" onclick="changeTheme()">🎨 Ganti Tema</button>
+        <button type="button" class="theme-btn" onclick="changeTheme()">🎨 TEMA</button>
         
         <div class="avatar">🤫</div>
-        <h2>Web SanSan</h2>
-        <p>Selamat datang di Web SanSan! Kirim pesan rahasia atau ungkapan kamu secara anonim di sini.</p>
+        <h1 class="neon-title">WEB SANSAN</h1>
+        <p>Kirim pesan rahasia anonim kamu. Identitas lu 100% rahasia & aman di kegelapan!</p>
 
-        <!-- Formulir Kirim Pesan -->
+        <!-- Form Kirim Pesan -->
         <form action="/" method="POST">
-            <textarea name="message" placeholder="Tulis pesan rahasia di sini..." required></textarea>
-            <button type="submit" class="btn-submit">Kirim Pesan Sekarang 🚀</button>
+            <textarea name="message" placeholder="Tulis rahasia kamu di sini..." required></textarea>
+            <button type="submit" class="btn-submit">KIRIM PESAN 🚀</button>
         </form>
     </div>
 
@@ -150,12 +219,12 @@
                 }
             };
 
-            // Menjalankan ucapan suara saat pengguna pertama kali berinteraksi dengan halaman
+            // Menjalankan ucapan suara saat pertama kali layar di-klik/sentuh
             document.body.addEventListener('click', speakWelcome, { once: true });
         });
 
-        // Fitur Ganti Tema Background
-        const themes = ['', 'theme-neon', 'theme-sunset', 'theme-emerald'];
+        // Fitur Ganti Tema Gacor
+        const themes = ['', 'theme-synthwave', 'theme-matrix', 'theme-tokyo'];
         let currentTheme = 0;
 
         function changeTheme() {
