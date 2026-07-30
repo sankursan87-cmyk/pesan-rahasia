@@ -4,66 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kirim Pesan Rahasia 🤫</title>
+    <!-- Font Modern Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            color: #fff;
         }
-        .container {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 30px 25px;
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 35px 25px;
             width: 100%;
-            max-width: 400px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
         }
-        h2 { color: #333; margin-bottom: 8px; font-size: 1.5em; }
-        p { color: #666; font-size: 0.9em; margin-bottom: 20px; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .icon-header {
+            font-size: 3em;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 0.88em;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
         textarea {
             width: 100%;
-            height: 120px;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
+            height: 130px;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 0.95em;
             resize: none;
-            font-size: 1em;
-            font-family: inherit;
             outline: none;
+            transition: all 0.3s ease;
         }
-        textarea:focus { border-color: #764ba2; }
-        button {
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+        textarea:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+        }
+        .btn-send {
             width: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
+            margin-top: 20px;
             padding: 14px;
-            border-radius: 10px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
+            color: #fff;
             font-size: 1em;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 15px;
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(236, 72, 153, 0.5);
+        }
+        .btn-send:active {
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h2>Kirim Pesan Rahasia 🤫</h2>
-        <p>Ketik pesan anonim kamu di bawah ini. Identitas kamu aman & rahasia!</p>
+    <div class="card">
+        <div class="icon-header">🤫</div>
+        <h2>Kirim Pesan Rahasia</h2>
+        <p>Ketik pesan anonim buat doi atau temen lu. Identitas lu 100% aman & rahasia!</p>
 
-        <!-- Di sini bagian penentu ngirim datanya -->
-        <form action="/" method="POST">
-            <textarea name="message" placeholder="Tulis pesan rahasia di sini..." required></textarea>
-            <button type="submit">Kirim Pesan 🚀</button>
+        <!-- Form Kirim Pesan -->
+        <form id="msgForm" action="/" method="POST">
+            <textarea name="message" placeholder="Tulis rahasia atau ungkapan hati kamu di sini..." required></textarea>
+            <button type="submit" class="btn-send">Kirim Pesan Sekarang 🚀</button>
         </form>
     </div>
 
+    <!-- Audio Effect & Script Suara Klik -->
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <script>
+        const form = document.getElementById('msgForm');
+        const clickSound = document.getElementById('clickSound');
+
+        form.addEventListener('submit', function(e) {
+            // Bunyi efek suara pas tombol diklik
+            clickSound.play();
+        });
+    </script>
 </body>
 </html>
